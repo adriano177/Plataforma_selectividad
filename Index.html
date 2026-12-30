@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plataforma de Selectividad</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f2f5f9;color:#16233a}
+header{background:#0b4f8a;color:white;padding:28px 20px;text-align:center}
+header h1{margin:0;font-size:26px}
+header p{opacity:.9}
+main{max-width:520px;margin:20px auto;padding:0 16px 40px}
+.card{background:white;border-radius:16px;padding:22px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+label{font-weight:bold;display:block;margin-top:16px}
+input,select{width:100%;padding:13px;margin-top:6px;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box;font-size:16px}
+button{width:100%;margin-top:24px;padding:15px;border:0;border-radius:12px;background:#0b8a4b;color:white;font-size:17px;font-weight:bold}
+#ok{display:none;margin-top:20px;background:#e8f7ee;border:1px solid #0b8a4b;padding:16px;border-radius:12px}
+small{color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<h1>Pruebas de Selectividad</h1>
+<p>Matrícula en línea · Versión de demostración</p>
+</header>
+<main>
+<div class="card">
+<h2>Formulario de matrícula</h2>
+<form id="form">
+<label>Nombre</label>
+<input required id="nombre" placeholder="Tu nombre">
+<label>Apellidos</label>
+<input required placeholder="Tus apellidos">
+<label>Centro de estudios</label>
+<input required placeholder="Instituto donde estudiaste">
+<label>Provincia</label>
+<select required>
+<option value="">Selecciona</option>
+<option>Litoral</option><option>Bioko Norte</option>
+<option>Bioko Sur</option><option>Centro Sur</option>
+<option>Kie-Ntem</option><option>Wele-Nzas</option>
+<option>Annobón</option><option>Djibloho</option>
+</select>
+<label>Carrera que deseas</label>
+<input required placeholder="Ejemplo: Medicina">
+<label>Teléfono</label>
+<input required type="tel" placeholder="222 000 000">
+<label>Correo electrónico</label>
+<input required type="email" placeholder="tucorreo@gmail.com">
+<label>Documento de identidad</label>
+<input type="file">
+<small>En la demo el documento no se envía todavía.</small>
+<button>Enviar matrícula</button>
+</form>
+<div id="ok"></div>
+</div>
+</main>
+<script>
+document.getElementById('form').addEventListener('submit',function(e){
+e.preventDefault();
+var codigo='SEL-'+Math.floor(100000+Math.random()*900000);
+var nombre=document.getElementById('nombre').value;
+var ok=document.getElementById('ok');
+ok.style.display='block';
+ok.innerHTML='<b>Matrícula recibida</b><br>'+nombre+', tu código de seguimiento es <b>'+codigo+'</b>.<br>Guárdalo para consultar el estado de tu solicitud.';
+ok.scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>
