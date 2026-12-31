@@ -14,6 +14,9 @@ h1{text-align:center;color:#14532d}
 form,.ok{background:#fff;border-radius:14px;padding:22px;margin:16px auto;max-width:520px;box-shadow:0 2px 8px #0002;display:none}
 label{display:block;margin-top:14px;font-weight:bold}
 input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
+.opcion{font-weight:normal;background:#f3f4f6;padding:12px;border-radius:8px}
+.opcion input{width:auto;margin-right:8px}
+h3{color:#14532d;margin-top:26px;border-bottom:2px solid #bbf7d0;padding-bottom:6px}
 button{width:100%;padding:14px;margin-top:20px;background:#15803d;color:#fff;border:0;border-radius:8px;font-size:16px}
 .volver{background:#e5e7eb;color:#111}
 </style>
@@ -50,13 +53,29 @@ button{width:100%;padding:14px;margin-top:20px;background:#15803d;color:#fff;bor
 <option>Wele-Nzas</option><option>Annobón</option>
 </select>
 <div id="extra"></div>
-<label>Materia</label>
-<select required>
-<option value="">Elige</option><option>Matemáticas</option>
-<option>Lengua Española</option><option>Biología</option>
-<option>Química</option><option>Física</option>
-<option>Historia</option><option>Francés</option><option>Inglés</option>
+
+<h3>Fase general</h3>
+<label class="opcion"><input type="checkbox" checked disabled>Lengua Española (obligatoria)</label>
+
+<label>Elige una historia</label>
+<label class="opcion"><input type="radio" name="historia" required>Historia del Mundo Actual</label>
+<label class="opcion"><input type="radio" name="historia">Historia de la Filosofía</label>
+<label class="opcion"><input type="radio" name="historia">Historia de África</label>
+
+<label>Elige un idioma</label>
+<label class="opcion"><input type="radio" name="idioma" required>Francés</label>
+<label class="opcion"><input type="radio" name="idioma">Inglés</label>
+
+<h3>Fase específica</h3>
+<label>Tu rama</label>
+<select id="rama" required onchange="materias()">
+<option value="">Elige tu rama</option>
+<option value="ciencias">Ciencias</option>
+<option value="letras">Letras</option>
+<option value="tecnologia">Tecnología</option>
 </select>
+<div id="especificas"></div>
+
 <button>Enviar matrícula</button>
 <button type="button" class="volver" onclick="volver()">Volver</button>
 </form>
@@ -68,9 +87,19 @@ button{width:100%;padding:14px;margin-top:20px;background:#15803d;color:#fff;bor
 </div>
 
 <script>
-let tipo="";
+const listas={
+ciencias:["Matemáticas","Biología","Química","Física","Geología"],
+letras:["Latín","Literatura","Geografía","Economía","Griego"],
+tecnologia:["Matemáticas","Física","Dibujo Técnico","Tecnología Industrial","Informática"]
+};
+function materias(){
+let r=document.getElementById("rama").value;
+let caja=document.getElementById("especificas");
+if(!r){caja.innerHTML="";return;}
+caja.innerHTML="<label>Marca tus materias</label>"+
+listas[r].map(m=>"<label class='opcion'><input type='checkbox' class='esp'>"+m+"</label>").join("");
+}
 function abrir(t){
-tipo=t;
 document.getElementById("inicio").style.display="none";
 document.getElementById("ok").style.display="none";
 document.getElementById("formulario").style.display="block";
@@ -88,6 +117,7 @@ if(t==="subir"){
 titulo.textContent="Subir nota";
 extra.innerHTML="<label>Año en que hiciste la selectividad</label><input required type='number'><label>Nota anterior</label><input required type='number' step='0.01'><label>Foto de tu nota anterior</label><input required type='file' accept='image/*'>";
 }
+window.scrollTo(0,0);
 }
 function volver(){
 document.getElementById("inicio").style.display="block";
@@ -96,13 +126,18 @@ document.getElementById("ok").style.display="none";
 }
 function enviar(e){
 e.preventDefault();
+if(document.querySelectorAll(".esp:checked").length===0){
+alert("Marca al menos una materia de la fase específica");
+return;
+}
 let codigo="SEL-2027-"+Math.floor(100+Math.random()*900);
 document.getElementById("formulario").style.display="none";
 document.getElementById("ok").style.display="block";
 document.getElementById("mensaje").textContent=
 "Gracias, "+document.getElementById("nombre").value+
 ". Tu código de matrícula es "+codigo+
-". Guarda este código.";
+". Guarda este código para consultar tu matrícula.";
+window.scrollTo(0,0);
 }
 </script>
 </body>
