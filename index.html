@@ -1,5 +1,39 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pruebas de Selectividad</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef4ee;margin:0;padding:20px}
+h1{text-align:center;color:#14532d}
+.sub{text-align:center;color:#555}
+.card{background:#fff;border-radius:14px;padding:22px;margin:16px auto;max-width:520px;box-shadow:0 2px 8px #0002;cursor:pointer}
+.card h2{margin:0 0 8px;color:#14532d}
+.card p{margin:0;color:#555}
+form,.ok{background:#fff;border-radius:14px;padding:22px;margin:16px auto;max-width:520px;box-shadow:0 2px 8px #0002;display:none}
+label{display:block;margin-top:14px;font-weight:bold}
+input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
+.opcion{font-weight:normal;background:#f3f4f6;padding:12px;border-radius:8px}
+.opcion input{width:auto;margin-right:8px}
+h3{color:#14532d;margin-top:26px;border-bottom:2px solid #bbf7d0;padding-bottom:6px}
+button{width:100%;padding:14px;margin-top:20px;background:#15803d;color:#fff;border:0;border-radius:8px;font-size:16px}
+.volver{background:#e5e7eb;color:#111}
+.aviso{background:#dcfce7;border:1px solid #86efac;padding:14px;border-radius:8px;margin-top:14px;display:none}
+.info{background:#eff6ff;border:1px solid #93c5fd;padding:14px;border-radius:8px;margin-top:14px}
+.lectura{background:#fef9c3;border:1px solid #fde047;padding:14px;border-radius:8px;margin-top:14px;display:none}
+.bloqueado{opacity:.45}
+.codigo{font-size:22px;font-weight:bold;color:#14532d;text-align:center;background:#f0fdf4;padding:14px;border-radius:8px}
+</style>
+</head>
+<body>
+<h1>Pruebas de Selectividad</h1>
+<p class="sub">Elige tu tipo de matrícula</p>
+<div id="inicio">
+<div class="card" onclick="abrir('oficial')"><h2>🎓 Alumno oficial</h2><p>Vienes de un centro educativo. Tu centro verificará tu matrícula.</p></div>
+<div class="card" onclick="abrir('libre')"><h2>📚 Alumno libre</h2><p>Te matriculas por tu cuenta y subes tus documentos.</p></div>
+<div class="card" onclick="abrir('subir')"><h2>📈 Subir nota</h2htmlg="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
