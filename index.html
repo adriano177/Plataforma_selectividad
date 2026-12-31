@@ -19,6 +19,162 @@ input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #bbb;border
 h3{color:#14532d;margin-top:26px;border-bottom:2px solid #bbf7d0;padding-bottom:6px}
 button{width:100%;padding:14px;margin-top:20px;background:#15803d;color:#fff;border:0;border-radius:8px;font-size:16px}
 .volver{background:#e5e7eb;color:#111}
+.aviso{background:#dcfce7;border:1px solid #86efac;padding:14px;border-radius:8px;margin-top:14px;display:none}
+.lectura{background:#fef9c3;border:1px solid #fde047;padding:14px;border-radius:8px;margin-top:14px;display:none}
+.bloqueado{opacity:.45}
+</style>
+</head>
+<body>
+<h1>Pruebas de Selectividad</h1>
+<p class="sub">Elige tu tipo de matrícula</p>
+<div id="inicio">
+<div class="card" onclick="abrir('oficial')"><h2>🎓 Alumno oficial</h2><p>Vienes de un centro educativo. Tu centro verificará tu matrícula.</p></div>
+<div class="card" onclick="abrir('libre')"><h2>📚 Alumno libre</h2><p>Te matriculas por tu cuenta y subes tus documentos.</p></div>
+<div class="card" onclick="abrir('subir')"><h2>📈 Subir nota</h2><p>Ya hiciste la selectividad y quieres mejorar tu nota.</p></div>
+</div>
+
+<form id="formulario" onsubmit="enviar(event)">
+<h2 id="titulo"></h2>
+<label>Nombre</label><input required id="nombre">
+<label>Apellidos</label><input required>
+<label>Teléfono</label><input required type="tel">
+<label>Provincia</label>
+<select required><option value="">Elige</option><option>Bioko Norte</option><option>Bioko Sur</option><option>Litoral</option><option>Centro Sur</option><option>Kie-Ntem</option><option>Wele-Nzas</option><option>Annobón</option></select>
+<div id="extra"></div>
+
+<h3>Fase general</h3>
+<div class="aviso" id="avisoGeneral">✅ <b>Fase general aprobada.</b> Queda bloqueada, no tienes que repetirla. Solo elige tu fase específica.</div>
+<div id="general">
+<label class="opcion"><input type="checkbox" checked disabled>Lengua Española (obligatoria)</label>
+<label>Elige una historia</label>
+<label class="opcion"><input type="radio" name="historia" required>Historia del Mundo Actual</label>
+<label class="opcion"><input type="radio" name="historia">Historia de la Filosofía</label>
+<label class="opcion"><input type="radio" name="historia">Historia de África</label>
+<label>Elige un idioma</label>
+<label class="opcion"><input type="radio" name="idioma" required>Francés</label>
+<label class="opcion"><input type="radio" name="idioma">Inglés</label>
+</div>
+
+<h3>Fase específica</h3>
+<label>Tu rama</label>
+<select id="rama" required onchange="materias()">
+<option value="">Elige tu rama</option>
+<option value="ciencias">Ciencias</option>
+<option value="letras">Letras</option>
+<option value="tecnologia">Tecnología</option>
+</select>
+<div id="especificas"></div>
+<button>Enviar matrícula</button>
+<button type="button" class="volver" onclick="volver()">Volver</button>
+</form>
+
+<div class="ok" id="ok">
+<h2>🕐 Matrícula recibida</h2>
+<p id="mensaje"></p>
+<button onclick="volver()">Volver al inicio</button>
+</div>
+
+<script>
+const listas={
+ciencias:["Matemáticas","Física","Química","Biología","Geología","Ciencias de la Tierra y Medioambientales","Ciencias de la Salud","Dibujo Técnico","Economía","Electrotecnia","Informática"],
+letras:["Latín","Griego","Geografía","Economía","Matemáticas Aplicadas a las Ciencias Sociales","Filosofía"],
+tecnologia:["Matemáticas","Física","Química","Dibujo Técnico","Tecnología Industrial","Electrotecnia","Mecánica","Informática","Economía"]
+};
+function materias(){
+let r=document.getElementById("rama").value;
+let caja=document.getElementById("especificas");
+if(!r){caja.innerHTML="";return;}
+caja.innerHTML="<label>Marca tus materias (máximo 2)</label>"+
+listas[r].map(m=>"<label class='opcion'><input type='checkbox' class='esp' onchange='limite(this)'>"+m+"</label>").join("");
+}
+function limite(c){
+if(document.querySelectorAll(".esp:checked").length>2){
+c.checked=false;
+alert("Solo puedes elegir 2 materias en la fase específica");
+}
+}
+function aplicarAnterior(){
+let sel=document.getElementById("anterior");
+let conservar=sel&&sel.value==="conservar";
+document.getElementById("avisoGeneral").style.display=conservar?"block":"none";
+document.getElementById("general").className=conservar?"bloqueado":"";
+document.querySelectorAll("#general input[type=radio]").forEach(r=>{
+r.disabled=conservar;
+r.required=!conservar&&(r.name==="historia"||r.name==="idioma")&&r===document.querySelector("input[name="+r.name+"]");
+});
+}
+function leerFoto(input){
+if(!input.files.length)return;
+let caja=document.getElementById("lectura");
+caja.style.display="block";
+caja.innerHTML="🔍 Leyendo tu foto...";
+setTimeout(function(){
+let sel=document.getElementById("anterior");
+if(sel&&sel.value==="conservar"){
+caja.innerHTML="✅ <b>Lectura automática:</b> fase general aprobada, fase específica pendiente. Tu fase general queda bloqueada.";
+}else if(sel&&sel.value==="repetir"){
+caja.innerHTML="✅ <b>Lectura automática:</b> notas anteriores leídas. Has elegido repetir todo, la fase general queda desbloqueada.";
+}else{
+caja.innerHTML="✅ <b>Lectura automática:</b> documento leído correctamente.";
+}
+},1500);
+}
+function abrir(t){
+document.getElementById("inicio").style.display="none";
+document.getElementById("ok").style.display="none";
+document.getElementById("formulario").style.display="block";
+let titulo=document.getElementById("titulo");
+let extra=document.getElementById("extra");
+if(t==="oficial"){titulo.textContent="Alumno oficial";
+extra.innerHTML="<label>Centro educativo</label><input required placeholder='Nombre de tu centro'>";}
+if(t==="libre"){titulo.textContent="Alumno libre";
+extra.innerHTML="<label>¿Ya te examinaste antes?</label><select id='anterior' required onchange='aplicarAnterior()'><option value='primera'>No, es mi primera vez</option><option value='conservar'>Sí, y quiero conservar mi fase general aprobada</option><option value='repetir'>Sí, pero quiero repetir todo</option></select><label>Foto de tu boletín o de tus notas anteriores</label><input required type='file' accept='image/*' onchange='leerFoto(this)'><div class='lectura' id='lectura'></div>";}
+if(t==="subir"){titulo.textContent="Subir nota";
+extra.innerHTML="<label>¿Qué quieres hacer?</label><select id='anterior' required onchange='aplicarAnterior()'><option value='conservar'>Conservar mi fase general aprobada</option><option value='repetir'>Repetir todo</option></select><label>Año en que hiciste la selectividad</label><input required type='number' min='2000' max='2027'><label>Nota anterior</label><input required type='number' step='0.01' min='0' max='10'><label>Foto de tu nota anterior</label><input required type='file' accept='image/*' onchange='leerFoto(this)'><div class='lectura' id='lectura'></div>";}
+aplicarAnterior();
+window.scrollTo(0,0);
+}
+function volver(){
+document.getElementById("inicio").style.display="block";
+document.getElementById("formulario").style.display="none";
+document.getElementById("ok").style.display="none";
+}
+function enviar(e){
+e.preventDefault();
+if(document.querySelectorAll(".esp:checked").length===0){
+alert("Marca al menos una materia de la fase específica");return;}
+let codigo="SEL-2027-"+Math.floor(100+Math.random()*900);
+document.getElementById("formulario").style.display="none";
+document.getElementById("ok").style.display="block";
+document.getElementById("mensaje").textContent=
+"Gracias, "+document.getElementById("nombre").value+
+". Tu código es "+codigo+
+". Tu matrícula queda pendiente de revisión. Guarda este código para consultar el estado.";
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html> html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pruebas de Selectividad</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef4ee;margin:0;padding:20px}
+h1{text-align:center;color:#14532d}
+.sub{text-align:center;color:#555}
+.card{background:#fff;border-radius:14px;padding:22px;margin:16px auto;max-width:520px;box-shadow:0 2px 8px #0002;cursor:pointer}
+.card h2{margin:0 0 8px;color:#14532d}
+.card p{margin:0;color:#555}
+form,.ok{background:#fff;border-radius:14px;padding:22px;margin:16px auto;max-width:520px;box-shadow:0 2px 8px #0002;display:none}
+label{display:block;margin-top:14px;font-weight:bold}
+input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
+.opcion{font-weight:normal;background:#f3f4f6;padding:12px;border-radius:8px}
+.opcion input{width:auto;margin-right:8px}
+h3{color:#14532d;margin-top:26px;border-bottom:2px solid #bbf7d0;padding-bottom:6px}
+button{width:100%;padding:14px;margin-top:20px;background:#15803d;color:#fff;border:0;border-radius:8px;font-size:16px}
+.volver{background:#e5e7eb;color:#111}
 </style>
 </head>
 <body>
