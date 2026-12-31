@@ -1,147 +1,95 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Selectividad</title><style>
-body{font-family:Arial;background:#eef4ee;margin:0;padding:20px}
-h1{text-align:center;color:#14532d}.sub{text-align:center;color:#555}
-.card,form,.ok{background:#fff;border-radius:14px;padding:22px;margin:16px auto;max-width:520px}
-.card{cursor:pointer}.card h2{color:#14532d;margin:0}
-form,.ok{display:none}label{display:block;margin-top:14px;font-weight:bold}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pruebas de Selectividad</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef4ee;margin:0;padding:20px}
+h1{text-align:center;color:#14532d}
+.sub{text-align:center;color:#555}
+.card{background:#fff;border-radius:14px;padding:22px;margin:16px auto;max-width:520px;box-shadow:0 2px 8px #0002;cursor:pointer}
+.card h2{margin:0 0 8px;color:#14532d}
+.card p{margin:0;color:#555}
+form,.ok,.seccion{background:#fff;border-radius:14px;padding:22px;margin:16px auto;max-width:520px;box-shadow:0 2px 8px #0002;display:none}
+label{display:block;margin-top:14px;font-weight:bold}
 input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
-.op{font-weight:normal;background:#f3f4f6;padding:12px;border-radius:8px}
-.op input{width:auto;margin-right:8px}h3{color:#14532d;margin-top:26px}
+.opcion{font-weight:normal;background:#f3f4f6;padding:12px;border-radius:8px}
+.opcion input{width:auto;margin-right:8px}
+h3{color:#14532d;margin-top:26px;border-bottom:2px solid #bbf7d0;padding-bottom:6px}
 button{width:100%;padding:14px;margin-top:20px;background:#15803d;color:#fff;border:0;border-radius:8px;font-size:16px}
-.volver{background:#e5e7eb;color:#111}.aviso{background:#dcfce7;padding:14px;border-radius:8px;margin-top:14px;display:none}
-.info{background:#eff6ff;padding:14px;border-radius:8px;margin-top:14px}
-.lectura{background:#fef9c3;padding:14px;border-radius:8px;margin-top:14px;display:none}
-.bloq{opacity:.45}.cod{font-size:22px;font-weight:bold;color:#14532d;text-align:center;background:#f0fdf4;padding:14px;border-radius:8px}
-.fila{background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;margin-top:10px}
-.mini{width:auto;padding:8px 14px;margin-top:8px;font-size:14px}
-</style></head><body>
-<h1>Pruebas de Selectividad</h1><p class="sub">Elige tu tipo de matrícula</p>
+.volver{background:#e5e7eb;color:#111}
+.aviso{background:#dcfce7;border:1px solid #86efac;padding:14px;border-radius:8px;margin-top:14px;display:none}
+.info{background:#eff6ff;border:1px solid #93c5fd;padding:14px;border-radius:8px;margin-top:14px}
+.lectura{background:#fef9c3;border:1px solid #fde047;padding:14px;border-radius:8px;margin-top:14px;display:none}
+.bloqueado{opacity:.45}
+.codigo{font-size:22px;font-weight:bold;color:#14532d;text-align:center;background:#f0fdf4;padding:14px;border-radius:8px}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+td,th{border:1px solid #ddd;padding:8px;text-align:left}
+</style>
+</head>
+<body>
+<h1>Pruebas de Selectividad</h1>
+<p class="sub">Elige una opción</p>
 <div id="inicio">
-<div class="card" onclick="abrir('oficial')"><h2>🎓 Alumno oficial</h2><p>Vienes de un centro educativo. Tu centro verificará tu matrícula y podrá pagar en grupo.</p></div>
+<div class="card" onclick="abrir('oficial')"><h2>🎓 Alumno oficial</h2><p>Vienes de un centro educativo. Tu centro verificará tu matrícula.</p></div>
 <div class="card" onclick="abrir('libre')"><h2>📚 Alumno libre</h2><p>Te matriculas por tu cuenta y subes tus documentos.</p></div>
 <div class="card" onclick="abrir('subir')"><h2>📈 Subir nota</h2><p>Ya hiciste la selectividad y quieres mejorar tu nota.</p></div>
-<div class="card" onclick="mostrar('resultados')"><h2>🏆 Consultar resultados</h2><p>Con tu código de estudiante.</p></div>
-<div class="card" onclick="mostrar('lista')"><h2>📋 Lista provisional</h2><p>Comprueba tu centro y tu aula. Plazo de reclamación abierto.</p></div>
-<div class="card" onclick="mostrar('panel')"><h2>🖥️ Panel centro / Comisión</h2><p>Revisión de matrículas y pagos.</p></div></div>
-<form id="formulario" onsubmit="enviar(event)"><h2 id="titulo"></h2>
+<div class="card" onclick="mostrar('resultados')"><h2>🏆 Resultados</h2><p>Consulta tu nota con tu código de estudiante.</p></div>
+<div class="card" onclick="mostrar('lista')"><h2>📋 Lista provisional</h2><p>Comprueba tu centro y tu aula asignados.</p></div>
+<div class="card" onclick="mostrar('panel')"><h2>🛡️ Panel de la Comisión</h2><p>Revisar y aprobar matrículas.</p></div>
+</div>
+<form id="formulario" onsubmit="enviar(event)">
+<h2 id="titulo"></h2>
 <h3>Datos personales</h3>
 <label>Nombre</label><input required id="nombre">
 <label>Apellidos</label><input required>
-<label>Sexo</label><select required><option value="">Elige</option><option>Femenino</option><option>Masculino</option></select>
+<label>Sexo</label>
+<select required><option value="">Elige</option><option>Femenino</option><option>Masculino</option></select>
 <label>Fecha de nacimiento</label><input required type="date">
-<label>Lugar de nacimiento</label><input required><label>Tipo de documento</label><select required><option>DIP</option><option>Pasaporte</option></select>
+<label>Lugar de nacimiento</label><input required>
+<label>Tipo de documento</label>
+<select required><option>DIP</option><option>Pasaporte</option></select>
 <label>Número de documento</label><input required id="documento">
 <label>Foto de carnet reciente</label><input required type="file" accept="image/*">
 <label>Teléfono (WhatsApp)</label><input required type="tel">
-<label>Provincia donde vives</label><select required><option value="">Elige</option><option>Bioko Norte</option><option>Bioko Sur</option><option>Litoral</option><option>Centro Sur</option><option>Kie-Ntem</option><option>Wele-Nzas</option><option>Annobón</option></select>
-<label>Ciudad donde quieres examinarte</label><select required><option value="">Elige</option><option>Malabo</option><option>Bata</option><option>Mongomo</option><option>Ebibeyín</option><option>Evinayong</option><option>Luba</option><option>Annobón</option></select>
-<div class="info">🏫 Tu centro y tu aula se asignarán según tu ciudad. Saldrán en la lista provisional.</div>
-<label>Convocatoria</label><select required><option>Junio 2027</option><option>Septiembre 2027</option></select>
+<label>Provincia donde vives</label>
+<select required><option value="">Elige</option><option>Bioko Norte</option><option>Bioko Sur</option><option>Litoral</option><option>Centro Sur</option><option>Kie-Ntem</option><option>Wele-Nzas</option><option>Annobón</option></select>
+<label>Ciudad donde quieres examinarte</label>
+<select required><option value="">Elige</option><option>Malabo</option><option>Bata</option><option>Mongomo</option><option>Ebibeyín</option><option>Evinayong</option><option>Luba</option><option>Annobón</option></select>
+<div class="info">🏫 Tu centro de examen y tu aula se te asignarán automáticamente según tu ciudad. Saldrán en la lista provisional.</div>
+<label>Convocatoria</label>
+<select required><option>Junio 2027</option><option>Septiembre 2027</option></select>
 <div id="extra"></div>
 <h3>Fase general</h3>
-<div class="aviso" id="avG">✅ <b>Fase general aprobada.</b> Queda bloqueada.</div>
+<div class="aviso" id="avisoGeneral">✅ <b>Fase general aprobada.</b> Queda bloqueada, no tienes que repetirla.</div>
 <div id="general">
-<label class="op"><input type="checkbox" checked disabled>Lengua Española y Literatura (obligatoria)</label>
+<label class="opcion"><input type="checkbox" checked disabled>Lengua Española y Literatura (obligatoria)</label>
 <label>Elige una historia</label>
-<label class="op"><input type="radio" name="historia" required>Historia del Mundo Actual</label>
-<label class="op"><input type="radio" name="historia">Historia de la Filosofía</label>
-<label class="op"><input type="radio" name="historia">Historia de África y de Guinea Ecuatorial</label>
+<label class="opcion"><input type="radio" name="historia" required>Historia del Mundo Actual</label>
+<label class="opcion"><input type="radio" name="historia">Historia de la Filosofía</label>
+<label class="opcion"><input type="radio" name="historia">Historia de África y de Guinea Ecuatorial</label>
 <label>Elige un idioma</label>
-<label class="op"><input type="radio" name="idioma" required>Francés</label>
-<label class="op"><input type="radio" name="idioma">Inglés</label></div>
+<label class="opcion"><input type="radio" name="idioma" required>Francés</label>
+<label class="opcion"><input type="radio" name="idioma">Inglés</label>
+</div>
 <h3>Fase específica</h3>
-<div class="aviso" id="avE">✅ <b>Fase específica aprobada.</b> Queda bloqueada.</div>
-<div id="especifica"><label>Tu rama</label>
-<select id="rama" required onchange="materias()"><option value="">Elige tu rama</option>
+<div class="aviso" id="avisoEspecifica">✅ <b>Fase específica aprobada.</b> Queda bloqueada, no tienes que repetirla.</div>
+<div id="especifica">
+<label>Tu rama</label>
+<select id="rama" required onchange="materias()">
+<option value="">Elige tu rama</option>
 <option value="ciencias">Ciencias de la Naturaleza y Salud</option>
-<option value="letras">Letras</option><option value="tecnologia">Tecnología</option></select>
-<div id="especificas"></div></div>
+<option value="letras">Letras</option>
+<option value="tecnologia">Tecnología</option>
+</select>
+<div id="especificas"></div>
+</div>
 <h3>Pago</h3>
-<div class="info">💳 Matrícula: <b>4.000 XAF</b> + efectos timbrados <b>2.500 XAF</b>. Al enviar te daremos un <b>código de pago</b> para Muni Dinero o un agente. Te llegará confirmación por WhatsApp.</div>
-<button>Enviar matrícula</button>
-<button type="button" class="volver" onclick="volver()">Volver</button></form>
-<div class="ok" id="ok"><h2>🕐 Matrícula recibida</h2><p id="mensaje"></p>
-<p>Tu código de estudiante:</p><p class="cod" id="codE"></p>
-<p>Tu código de pago:</p><p class="cod" id="codP"></p>
-<div class="info">📲 Te llegará un WhatsApp de confirmación. En la <b>lista provisional</b> comprobarás tu centro y tu aula, y podrás reclamar errores. Guarda tus códigos para consultar tus resultados.</div>
-<button onclick="volver()">Volver al inicio</button></div>
-<div class="ok" id="resultados"><h2>🏆 Consultar resultados</h2>
-<label>Tu código de estudiante</label><input id="codBuscar" placeholder="SEL-2027-0000">
-<button onclick="buscar()">Ver mi nota</button>
-<div id="nota"></div>
-<button class="volver" onclick="volver()">Volver</button></div>
-<div class="ok" id="lista"><h2>📋 Lista provisional</h2>
-<p>Revisa tus datos. Si hay un error, reclama antes de que salga la lista definitiva.</p>
-<div class="fila"><b>SEL-2027-1001</b> · Ejemplo Alumno Uno<br>Malabo · Facultad de Humanidades · Aula 3</div>
-<div class="fila"><b>SEL-2027-1002</b> · Ejemplo Alumna Dos<br>Bata · Centro asignado · Aula 1</div>
-<div class="fila"><b>SEL-2027-1003</b> · Ejemplo Alumno Tres<br>Mongomo · Centro asignado · Aula 2</div>
-<button class="volver" onclick="volver()">Volver</button></div>
-<div class="ok" id="panel"><h2>🖥️ Panel centro / Comisión</h2>
-<div class="info">Matriculados: <b>1.248</b> · Pagados: <b>1.102</b> · Pendientes de revisión: <b>146</b></div>
-<p>El centro ve solo sus alumnos, la delegación su provincia y la Comisión todo el país.</p>
-<div class="fila"><b>Ejemplo Alumno Uno</b> · Libre · Pago ✅<br><button class="mini" onclick="aprobar(this)">Aprobar matrícula</button></div>
-<div class="fila"><b>Ejemplo Alumna Dos</b> · Oficial · Pago en grupo ✅<br><button class="mini" onclick="aprobar(this)">Aprobar matrícula</button></div>
-<div class="fila"><b>Ejemplo Alumno Tres</b> · Libre · Foto dudosa ⚠️<br><button class="mini" onclick="aprobar(this)">Revisar y aprobar</button></div>
-<button class="volver" onclick="volver()">Volver</button></div><label>Tipo de documento</label><select required><option>DIP</option><option>Pasaporte</option></select>
-<label>Número de documento</label><input required id="documento">
-<label>Foto de carnet reciente</label><input required type="file" accept="image/*">
-<label>Teléfono (WhatsApp)</label><input required type="tel">
-<label>Provincia donde vives</label><select required><option value="">Elige</option><option>Bioko Norte</option><option>Bioko Sur</option><option>Litoral</option><option>Centro Sur</option><option>Kie-Ntem</option><option>Wele-Nzas</option><option>Annobón</option></select>
-<label>Ciudad donde quieres examinarte</label><select required><option value="">Elige</option><option>Malabo</option><option>Bata</option><option>Mongomo</option><option>Ebibeyín</option><option>Evinayong</option><option>Luba</option><option>Annobón</option></select>
-<div class="info">🏫 Tu centro y tu aula se asignarán según tu ciudad. Saldrán en la lista provisional.</div>
-<label>Convocatoria</label><select required><option>Junio 2027</option><option>Septiembre 2027</option></select>
-<div id="extra"></div>
-<h3>Fase general</h3>
-<div class="aviso" id="avG">✅ <b>Fase general aprobada.</b> Queda bloqueada.</div>
-<div id="general">
-<label class="op"><input type="checkbox" checked disabled>Lengua Española y Literatura (obligatoria)</label>
-<label>Elige una historia</label>
-<label class="op"><input type="radio" name="historia" required>Historia del Mundo Actual</label>
-<label class="op"><input type="radio" name="historia">Historia de la Filosofía</label>
-<label class="op"><input type="radio" name="historia">Historia de África y de Guinea Ecuatorial</label>
-<label>Elige un idioma</label>
-<label class="op"><input type="radio" name="idioma" required>Francés</label>
-<label class="op"><input type="radio" name="idioma">Inglés</label></div>
-<h3>Fase específica</h3>
-<div class="aviso" id="avE">✅ <b>Fase específica aprobada.</b> Queda bloqueada.</div>
-<div id="especifica"><label>Tu rama</label>
-<select id="rama" required onchange="materias()"><option value="">Elige tu rama</option>
-<option value="ciencias">Ciencias de la Naturaleza y Salud</option>
-<option value="letras">Letras</option><option value="tecnologia">Tecnología</option></select>
-<div id="especificas"></div></div>
-<h3>Pago</h3>
-<div class="info">💳 Matrícula: <b>4.000 XAF</b> + efectos timbrados <b>2.500 XAF</b>. Al enviar te daremos un <b>código de pago</b> para Muni Dinero o un agente. Te llegará confirmación por WhatsApp.</div>
-<button>Enviar matrícula</button>
-<button type="button" class="volver" onclick="volver()">Volver</button></form>
-<div class="ok" id="ok"><h2>🕐 Matrícula recibida</h2><p id="mensaje"></p>
-<p>Tu código de estudiante:</p><p class="cod" id="codE"></p>
-<p>Tu código de pago:</p><p class="cod" id="codP"></p>
-<div class="info">📲 Te llegará un WhatsApp de confirmación. En la <b>lista provisional</b> comprobarás tu centro y tu aula, y podrás reclamar errores. Guarda tus códigos para consultar tus resultados.</div>
-<button onclick="volver()">Volver al inicio</button></div>
-<div class="ok" id="resultados"><h2>🏆 Consultar resultados</h2>
-<label>Tu código de estudiante</label><input id="codBuscar" placeholder="SEL-2027-0000">
-<button onclick="buscar()">Ver mi nota</button>
-<div id="nota"></div>
-<button class="volver" onclick="volver()">Volver</button></div>
-<div class="ok" id="lista"><h2>📋 Lista provisional</h2>
-<p>Revisa tus datos. Si hay un error, reclama antes de que salga la lista definitiva.</p>
-<div class="fila"><b>SEL-2027-1001</b> · Ejemplo Alumno Uno<br>Malabo · Facultad de Humanidades · Aula 3</div>
-<div class="fila"><b>SEL-2027-1002</b> · Ejemplo Alumna Dos<br>Bata · Centro asignado · Aula 1</div>
-<div class="fila"><b>SEL-2027-1003</b> · Ejemplo Alumno Tres<br>Mongomo · Centro asignado · Aula 2</div>
-<button class="volver" onclick="volver()">Volver</button></div>
-<div class="ok" id="panel"><h2>🖥️ Panel centro / Comisión</h2>
-<div class="info">Matriculados: <b>1.248</b> · Pagados: <b>1.102</b> · Pendientes de revisión: <b>146</b></div>
-<p>El centro ve solo sus alumnos, la delegación su provincia y la Comisión todo el país.</p>
-<div class="fila"><b>Ejemplo Alumno Uno</b> · Libre · Pago ✅<br><button class="mini" onclick="aprobar(this)">Aprobar matrícula</button></div>
-<div class="fila"><b>Ejemplo Alumna Dos</b> · Oficial · Pago en grupo ✅<br><button class="mini" onclick="aprobar(this)">Aprobar matrícula</button></div>
-<div class="fila"><b>Ejemplo Alumno Tres</b> · Libre · Foto dudosa ⚠️<br><button class="mini" onclick="aprobar(this)">Revisar y aprobar</button></div>
-<button class="volver" onclick="volver()">Volver</button></div><div class="info">💳 Matrícula: <b>4.000 XAF</b> + efectos timbrados <b>2.500 XAF</b>.<br>Al enviar te daremos un <b>código de pago</b>. Paga con ese código por Muni Dinero o en un agente. Sin pago, la matrícula no queda confirmada.</div>
+<div class="info">💳 Matrícula: <b>4.000 XAF</b> + efectos timbrados <b>2.500 XAF</b>.<br>Al enviar te daremos un <b>código de pago</b>. Paga con ese código por Muni Dinero o en un agente. Sin pago, la matrícula no queda confirmada.</div>
 <button>Enviar matrícula</button>
 <button type="button" class="volver" onclick="volver()">Volver</button>
-</form>
-<div class="ok" id="ok">
+</form><div class="ok" id="ok">
 <h2>🕐 Matrícula recibida</h2>
 <p id="mensaje"></p>
 <p>Tu código de estudiante:</p>
@@ -151,7 +99,37 @@ button{width:100%;padding:14px;margin-top:20px;background:#15803d;color:#fff;bor
 <div class="info">📋 Cuando salga la <b>lista provisional</b> podrás comprobar tu centro y tu aula, y reclamar si hay algún error en tus datos. Guarda tus códigos: con ellos consultarás también tus resultados.</div>
 <button onclick="volver()">Volver al inicio</button>
 </div>
-<script>
+<div class="seccion" id="resultados">
+<h2>🏆 Resultados</h2>
+<label>Tu código de estudiante</label>
+<input id="codResultado" placeholder="Ejemplo: SEL-2027-1234">
+<button onclick="verResultado()">Ver mi nota</button>
+<div class="info" id="nota" style="display:none"></div>
+<button class="volver" onclick="volver()">Volver</button>
+</div>
+<div class="seccion" id="lista">
+<h2>📋 Lista provisional</h2>
+<p>Ejemplo de alumnos, centro y aula asignados:</p>
+<table>
+<tr><th>Código</th><th>Alumno</th><th>Ciudad</th><th>Centro</th><th>Aula</th></tr>
+<tr><td>SEL-2027-1001</td><td>Ejemplo Uno</td><td>Bata</td><td>Centro A</td><td>1</td></tr>
+<tr><td>SEL-2027-1002</td><td>Ejemplo Dos</td><td>Malabo</td><td>Centro B</td><td>2</td></tr>
+<tr><td>SEL-2027-1003</td><td>Ejemplo Tres</td><td>Mongomo</td><td>Centro C</td><td>1</td></tr>
+</table>
+<div class="info">Si hay un error en tus datos, reclama antes de que salga la lista definitiva.</div>
+<button class="volver" onclick="volver()">Volver</button>
+</div>
+<div class="seccion" id="panel">
+<h2>🛡️ Panel de la Comisión</h2>
+<p>Matrículas pendientes de revisión:</p>
+<table>
+<tr><th>Código</th><th>Alumno</th><th>Tipo</th><th>Pago</th><th>Estado</th></tr>
+<tr><td>SEL-2027-1001</td><td>Ejemplo Uno</td><td>Oficial</td><td>Pagado</td><td>✅ Aprobada</td></tr>
+<tr><td>SEL-2027-1002</td><td>Ejemplo Dos</td><td>Libre</td><td>Pagado</td><td>🕐 Pendiente</td></tr>
+<tr><td>SEL-2027-1003</td><td>Ejemplo Tres</td><td>Subir nota</td><td>Sin pagar</td><td>🕐 Pendiente</td></tr>
+</table>
+<button class="volver" onclick="volver()">Volver</button>
+</div>div<script>
 const listas={
 ciencias:["Matemáticas","Física","Química","Biología","Geología","Ciencias de la Tierra y Medioambientales","Ciencias de la Salud","Dibujo Técnico","Economía de la Empresa","Electrotecnia","Informática"],
 letras:["Latín","Griego","Geografía","Economía de la Empresa","Matemáticas Aplicadas a las Ciencias Sociales","Filosofía"],
@@ -208,9 +186,28 @@ caja.innerHTML="✅ <b>Lectura automática:</b> documento leído correctamente."
 }
 },1500);
 }
-function abrir(t){
+function ocultarTodo(){
 document.getElementById("inicio").style.display="none";
+document.getElementById("formulario").style.display="none";
 document.getElementById("ok").style.display="none";
+document.getElementById("resultados").style.display="none";
+document.getElementById("lista").style.display="none";
+document.getElementById("panel").style.display="none";
+}
+function mostrar(id){
+ocultarTodo();
+document.getElementById(id).style.display="block";
+window.scrollTo(0,0);
+}
+function verResultado(){
+let cod=document.getElementById("codResultado").value.trim().toUpperCase();
+let caja=document.getElementById("nota");
+caja.style.display="block";
+if(!cod){caja.innerHTML="Escribe tu código de estudiante.";return;}
+caja.innerHTML="🏆 <b>"+cod+"</b><br>Fase general: 6,40<br>Fase específica: 7,10<br><b>Nota final: 6,75</b><br>Esto es un ejemplo de la demo.";
+}
+function abrir(t){
+ocultarTodo();
 document.getElementById("formulario").style.display="block";
 let titulo=document.getElementById("titulo");
 let extra=document.getElementById("extra");
@@ -224,9 +221,9 @@ aplicarAnterior();
 window.scrollTo(0,0);
 }
 function volver(){
+ocultarTodo();
 document.getElementById("inicio").style.display="block";
-document.getElementById("formulario").style.display="none";
-document.getElementById("ok").style.display="none";
+window.scrollTo(0,0);
 }
 function enviar(e){
 e.preventDefault();
@@ -239,7 +236,7 @@ if(localStorage.getItem("matricula_"+doc)){
 alert("Este documento ya tiene una matrícula. Solo se permite una por convocatoria.");return;}
 localStorage.setItem("matricula_"+doc,"1");
 let num=Math.floor(1000+Math.random()*9000);
-document.getElementById("formulario").style.display="none";
+ocultarTodo();
 document.getElementById("ok").style.display="block";
 document.getElementById("mensaje").textContent=
 "Gracias, "+document.getElementById("nombre").value+
