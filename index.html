@@ -24,20 +24,10 @@ button{width:100%;padding:14px;margin-top:20px;background:#15803d;color:#fff;bor
 <body>
 <h1>Pruebas de Selectividad</h1>
 <p class="sub">Elige tu tipo de matrícula</p>
-
 <div id="inicio">
-<div class="card" onclick="abrir('oficial')">
-<h2>🎓 Alumno oficial</h2>
-<p>Vienes de un centro educativo. Tu centro verificará tu matrícula.</p>
-</div>
-<div class="card" onclick="abrir('libre')">
-<h2>📚 Alumno libre</h2>
-<p>Te matriculas por tu cuenta y subes tus documentos.</p>
-</div>
-<div class="card" onclick="abrir('subir')">
-<h2>📈 Subir nota</h2>
-<p>Ya hiciste la selectividad y quieres mejorar tu nota.</p>
-</div>
+<div class="card" onclick="abrir('oficial')"><h2>🎓 Alumno oficial</h2><p>Vienes de un centro educativo. Tu centro verificará tu matrícula.</p></div>
+<div class="card" onclick="abrir('libre')"><h2>📚 Alumno libre</h2><p>Te matriculas por tu cuenta y subes tus documentos.</p></div>
+<div class="card" onclick="abrir('subir')"><h2>📈 Subir nota</h2><p>Ya hiciste la selectividad y quieres mejorar tu nota.</p></div>
 </div>
 
 <form id="formulario" onsubmit="enviar(event)">
@@ -46,22 +36,15 @@ button{width:100%;padding:14px;margin-top:20px;background:#15803d;color:#fff;bor
 <label>Apellidos</label><input required>
 <label>Teléfono</label><input required type="tel">
 <label>Provincia</label>
-<select required>
-<option value="">Elige</option><option>Bioko Norte</option>
-<option>Bioko Sur</option><option>Litoral</option>
-<option>Centro Sur</option><option>Kie-Ntem</option>
-<option>Wele-Nzas</option><option>Annobón</option>
-</select>
+<select required><option value="">Elige</option><option>Bioko Norte</option><option>Bioko Sur</option><option>Litoral</option><option>Centro Sur</option><option>Kie-Ntem</option><option>Wele-Nzas</option><option>Annobón</option></select>
 <div id="extra"></div>
 
 <h3>Fase general</h3>
 <label class="opcion"><input type="checkbox" checked disabled>Lengua Española (obligatoria)</label>
-
 <label>Elige una historia</label>
 <label class="opcion"><input type="radio" name="historia" required>Historia del Mundo Actual</label>
 <label class="opcion"><input type="radio" name="historia">Historia de la Filosofía</label>
 <label class="opcion"><input type="radio" name="historia">Historia de África</label>
-
 <label>Elige un idioma</label>
 <label class="opcion"><input type="radio" name="idioma" required>Francés</label>
 <label class="opcion"><input type="radio" name="idioma">Inglés</label>
@@ -75,29 +58,34 @@ button{width:100%;padding:14px;margin-top:20px;background:#15803d;color:#fff;bor
 <option value="tecnologia">Tecnología</option>
 </select>
 <div id="especificas"></div>
-
 <button>Enviar matrícula</button>
 <button type="button" class="volver" onclick="volver()">Volver</button>
 </form>
 
 <div class="ok" id="ok">
-<h2>✅ Matrícula recibida</h2>
+<h2>🕐 Matrícula recibida</h2>
 <p id="mensaje"></p>
 <button onclick="volver()">Volver al inicio</button>
 </div>
 
 <script>
 const listas={
-ciencias:["Matemáticas","Biología","Química","Física","Geología"],
-letras:["Latín","Literatura","Geografía","Economía","Griego"],
-tecnologia:["Matemáticas","Física","Dibujo Técnico","Tecnología Industrial","Informática"]
+ciencias:["Matemáticas","Física","Química","Biología","Geología","Ciencias de la Tierra y Medioambientales","Ciencias de la Salud","Dibujo Técnico","Economía","Electrotecnia","Informática"],
+letras:["Latín","Griego","Geografía","Economía","Matemáticas Aplicadas a las Ciencias Sociales","Filosofía"],
+tecnologia:["Matemáticas","Física","Química","Dibujo Técnico","Tecnología Industrial","Electrotecnia","Mecánica","Informática","Economía"]
 };
 function materias(){
 let r=document.getElementById("rama").value;
 let caja=document.getElementById("especificas");
 if(!r){caja.innerHTML="";return;}
-caja.innerHTML="<label>Marca tus materias</label>"+
-listas[r].map(m=>"<label class='opcion'><input type='checkbox' class='esp'>"+m+"</label>").join("");
+caja.innerHTML="<label>Marca tus materias (máximo 2)</label>"+
+listas[r].map(m=>"<label class='opcion'><input type='checkbox' class='esp' onchange='limite(this)'>"+m+"</label>").join("");
+}
+function limite(c){
+if(document.querySelectorAll(".esp:checked").length>2){
+c.checked=false;
+alert("Solo puedes elegir 2 materias en la fase específica");
+}
 }
 function abrir(t){
 document.getElementById("inicio").style.display="none";
@@ -105,18 +93,12 @@ document.getElementById("ok").style.display="none";
 document.getElementById("formulario").style.display="block";
 let titulo=document.getElementById("titulo");
 let extra=document.getElementById("extra");
-if(t==="oficial"){
-titulo.textContent="Alumno oficial";
-extra.innerHTML="<label>Centro educativo</label><input required placeholder='Nombre de tu centro'>";
-}
-if(t==="libre"){
-titulo.textContent="Alumno libre";
-extra.innerHTML="<label>Foto de tu boletín de notas</label><input required type='file' accept='image/*'>";
-}
-if(t==="subir"){
-titulo.textContent="Subir nota";
-extra.innerHTML="<label>Año en que hiciste la selectividad</label><input required type='number'><label>Nota anterior</label><input required type='number' step='0.01'><label>Foto de tu nota anterior</label><input required type='file' accept='image/*'>";
-}
+if(t==="oficial"){titulo.textContent="Alumno oficial";
+extra.innerHTML="<label>Centro educativo</label><input required placeholder='Nombre de tu centro'>";}
+if(t==="libre"){titulo.textContent="Alumno libre";
+extra.innerHTML="<label>Foto de tu boletín de notas</label><input required type='file' accept='image/*'>";}
+if(t==="subir"){titulo.textContent="Subir nota";
+extra.innerHTML="<label>Año en que hiciste la selectividad</label><input required type='number' min='2000' max='2027'><label>Nota anterior</label><input required type='number' step='0.01' min='0' max='10'><label>Foto de tu nota anterior</label><input required type='file' accept='image/*'>";}
 window.scrollTo(0,0);
 }
 function volver(){
@@ -127,16 +109,14 @@ document.getElementById("ok").style.display="none";
 function enviar(e){
 e.preventDefault();
 if(document.querySelectorAll(".esp:checked").length===0){
-alert("Marca al menos una materia de la fase específica");
-return;
-}
+alert("Marca al menos una materia de la fase específica");return;}
 let codigo="SEL-2027-"+Math.floor(100+Math.random()*900);
 document.getElementById("formulario").style.display="none";
 document.getElementById("ok").style.display="block";
 document.getElementById("mensaje").textContent=
 "Gracias, "+document.getElementById("nombre").value+
-". Tu código de matrícula es "+codigo+
-". Guarda este código para consultar tu matrícula.";
+". Tu código es "+codigo+
+". Tu matrícula queda pendiente de revisión. Guarda este código para consultar el estado.";
 window.scrollTo(0,0);
 }
 </script>
